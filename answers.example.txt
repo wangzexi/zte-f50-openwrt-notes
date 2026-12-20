@@ -1,0 +1,25 @@
+# mu300-linux install.sh --answers 文件示例
+# 用法：./install.sh --answers answers.txt
+# 把下面的占位符改成自己的选择，密码记得改掉，权限设成 600（chmod 600 answers.txt）。
+# 完整的变量说明见 mu300-linux 仓库 install.sh 开头的注释。
+
+MU300_ANS_UNKNOWN_MODEL=no
+MU300_STORAGE=internal
+MU300_ANS_MAKE_ROOM=yes
+MU300_ANS_MAKE_ROOM_METHOD=reset
+MU300_ANS_ERASE_ANDROID=ERASE
+MU300_ANS_LINUX_GIB=18
+MU300_ANS_REBOOT=yes
+MU300_ANS_BETA=no
+MU300_ANS_SYSTEMS=2
+MU300_OPENWRT=luci
+MU300_ANS_DEFAULT_LINUX=yes
+MU300_ANS_BOOT_ATTEMPTS=5
+MU300_ANS_HOTSPOT=yes
+MU300_ANS_GPU=no
+MU300_ANS_VPN=no
+MU300_ANS_ADB=yes
+MU300_ANS_KERNEL=5.4
+MU300_ANS_PANEL=yes
+MU300_ANS_PASSWORD=change-me-before-running
+MU300_ANS_CONFIRM=INSTALL
