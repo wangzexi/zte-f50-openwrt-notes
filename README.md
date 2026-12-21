@@ -63,10 +63,23 @@ export ANDROID_SERIAL=$S MU300_LANG=zh MU300_RELEASE=v2026.12.08.1
 ```
 - ✗ 只 `export MU300_ANS_*`：无 TTY 时不读，“腾空间”默认“否”直接退出。必须 `--answers`。
 - ✗ 不指定版本：GitHub 匿名 API 403，报“找不到最新版本”。
+- `v2026.12.08.1` 是当时（12-21 仍是）最新的稳定版；之后的版本在发布页标着 prerelease，指定版本前先看这个标记。
+- 内核直接选 `MU300_ANS_KERNEL=7.3`。首次刷机选的是 5.4（已停止维护），次日在设备上换成 7.3（见第 7 节）；安装时直接选 7.3 这条路未实测。
 - 32 GB 版分区表后无空闲，从 userdata 腾。选 `reset` 不选 `keep`（在线收缩是实验性的）；Android 5 GiB / Linux 18 GiB。
 - `reset` 后重开 USB 调试、重装并授权 Magisk（`boot_a` 还在），重跑同一命令即续装。
 
 ## 6. 结果
 `root@192.168.77.1`（SSH / LuCI），蜂窝接口 `sipa_eth0`。切换：`mu300-next-boot android`，回来 `su -c mu300-linux`。有 IP 不算通，要实际 ping 外网和解析域名。
 
-未实测：切换系统、启动失败回退、手机连热点、用备份恢复、不借手机修补。
+未实测：切换系统、启动失败回退、用备份恢复、不借手机修补。手机连热点已确认（5.4）。
+
+## 7. 装好以后换内核
+```sh
+mu300-update kernel 7.3 && reboot     # 只换启动分区和内核模块，系统和数据不动
+mu300-update kernel 5.4 && reboot     # 换回
+mu300-update rollback-boot && reboot  # 回到上一个启动镜像
+```
+- 换之前把 `boot_b`、`vbmeta_b`、`misc` 和 `/lib/modules/<5.4>` 存到电脑上。
+- 5.4 上日志每 15 秒一条 `battery overheat or cold`、电池 75°C：F50 没有电池，是驱动照搬了 U30 Air 的节点（上游 `docs/FINDINGS.md` 第 232 条），7.3 上已修。
+- 7.3 上客户端会拿到公网 IPv6（5.4 上 IPv6 不通）。只接管 IPv4 的透明代理，要确认 IPv6 转发被挡住。
+- `apk upgrade` 只按包名升：项目改过 `wifi-scripts`、`firewall4`、`luci-base`、`busybox` 里的文件；不升 kernel/kmod。
